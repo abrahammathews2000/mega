@@ -1,31 +1,53 @@
-To see the final training and inference code see Sl. No.3 below.
+This folder contains the model training and inference code for reconstructing occulting shapes from transit light curves.
 
-1. /scratch/abraham/Documents/mega_git/mega/ml_training/ml_train_lightcurve_unf_dist_LDC_size.py
+## Main Files
 
-- .py code help to run the code in screen mode .ipynb cannot do that
-- This code can be used to load light curve training dataset and do the
-- preprocessing like vertical scaling and extending the light curve
-- CNN Model is defined
-- Training, learning rate scheduler and early stopping feature included
+- `ml_train_lightcurve_unf_dist_LDC_size.py`
+  - Main standalone training script.
+  - Loads `.npy` datasets, preprocesses them, defines the TensorFlow model, trains it, and saves outputs.
+- `ml_inference_lc2shape.py`
+  - Main standalone inference script.
+  - Loads a trained model, preprocesses input light curves, predicts shapes, and saves comparison plots.
+- `Google_Colab_Codes/`
+  - Notebook versions of the final workflow used for training and several inference case studies.
+- `old_codes_before_14_Feb_2024/`
+  - Archived experimental code kept for reference.
 
-2. /scratch/abraham/Documents/mega_git/mega/ml_training/ml_inference_lc2shape.ipynb
+## Training Summary
 
-This code is used to infer transit shape from input light curve.
-It involves following steps:
-- Load ML model
-- Load input data - i.e. the light curves
-- Predict the shapes from the light curves
-- Load True Output (if any)
+The active training workflow:
 
-Miscellance Operations
-- Plot input lightcurve
-- Show predicted output
-- Show true output
+1. loads train and validation `.npy` datasets,
+2. converts target images into opacity maps,
+3. vertically normalizes light curves,
+4. pads and horizontally rescales them,
+5. adds synthetic Gaussian noise,
+6. trains a hybrid 1D-to-2D convolutional model with MSE loss.
 
-3. /scratch/abraham/Documents/mega_git/mega/ml_training/Google_Colab_Codes
+## Inference Summary
 
-This folder contains the final codes used to train our final model. Also inference on 4 difference cases are also done:
-1. Test Lightcurves from EightBitTransit
-2. Ideal Exoplanet light curves from BATMAN package
-3. Kepler lightcurves downloaded using Lightkurve package
-4. Exocomet light curve fit
+Inference loads a saved Keras model and applies a matching preprocessing flow to new light curves before predicting a 2D shape.
+
+The repository includes inference experiments for:
+
+- synthetic `EightBitTransit` light curves,
+- BATMAN analytic planet light curves,
+- Kepler light curves,
+- exocomet-like signals.
+
+## Recommended Entry Points
+
+- Script-based workflow: `ml_train_lightcurve_unf_dist_LDC_size.py` and `ml_inference_lc2shape.py`
+- Notebook-based workflow: `Google_Colab_Codes/megastructure_ml_model_training.ipynb`
+
+## Notes
+
+- Most files are experiment runners rather than reusable modules.
+- Many scripts still contain hard-coded paths from the original environment.
+- The preprocessing used during training is essential for good inference results.
+
+For the detailed explanations, see:
+
+- [../docs/model.md](../docs/model.md)
+- [../docs/training.md](../docs/training.md)
+- [../docs/inference.md](../docs/inference.md)

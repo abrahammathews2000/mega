@@ -1,22 +1,30 @@
-This folder contains contains code for ml training and testing
+This folder is an archive of older training, testing, and fitting experiments that predate the later consolidated workflow.
 
-1. ml_training/calc_MSE_predict_shapes.ipynb
-- This code is used to calculate Mean Square Error (MSE) of the predicted image by folding in the middle horizontally
+## What Is In Here
 
-2. ml_training/compare_ml_model_snr_v1.ipynb
-- This code is used to compare the performance of ML model predictions for lightcurves of different SNR.
+- early model variants with and without noise,
+- notebooks exploring different limb-darkening setups,
+- Kepler overlap and noise-injection experiments,
+- evaluation notebooks such as predicted-shape MSE checks,
+- a small `tutorial/` area for related fitting workflows.
 
-3. ml_training/ML_model_cyberplanet_v4_noise.ipynb
-- This code is used to add noise such that the distribution is uniform distribution of SNR from 50 to 500. Then train an ML model on this.
+## Representative Files
 
-4. ml_training/ML_model_cyberplanet_v3_noise.ipynb
-- This code was used to give Gaussian noise for single SNR
+- `ML_model_cyberplanet_v3_noise.ipynb`
+  - Early noisy-model experiment.
+- `ML_model_cyberplanet_v4_noise.ipynb`
+  - Training with SNR sampled from a range.
+- `ML_model_v5_noise_nine_LDCs-training_only.ipynb`
+  - Training on multiple limb-darkening configurations.
+- `ML_model_v5_noise_nine_LDCs-testing_only.ipynb`
+  - Testing the corresponding multi-LDC model.
+- `compare_ml_model_snr_v1.ipynb`
+  - Compares prediction quality across different SNRs.
+- `calc_MSE_predict_shapes.ipynb`
+  - Measures reconstruction error.
 
-5. ml_training/ML_model_v5_noise_nine_LDCs-training_only.ipynb
-- This code is used to train an ML model on light curves for 9 limb darkening cases simultaneously [a,b] =[0.1,0.5] to [0.9,0.5]
+## How To Treat This Folder
 
-6. ml_training/ML_model_v5_noise_nine_LDCs-testing_only.ipynb
-- This code is used to test the ML model (trained using ml_training/ML_model_v5_noise_nine_LDCs-training_only.ipynb) on simulated test light curves for 9 limb darkening cases simultaneously [a,b] =[0.1,0.5] to [0.9,0.5]
-
-7. ml_training/overlap_lightcurves_simul_kepler_2.ipynb
-- Code to plot Kepler light curve on top of simulatied light curve and then try to match both of them also ML Prediction on Interpolated Kepler light curve is present
+- Use it as historical context, not as the default starting point.
+- Expect duplicated ideas, one-off experiments, and older assumptions.
+- Prefer the active documentation in `docs/` and the newer files in `ml_training/` unless you specifically need experiment history.
