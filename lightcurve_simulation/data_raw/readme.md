@@ -1,38 +1,53 @@
-This folder contains codes to create raw datas
-Total number of programs in this folder: 16
-No. of codes documented in readme: 5
-1. To generate light curves of a set of shapes saved in single .npy file
-Use code: lightcurve_simulation/data_raw/pll_create_8bit_lc.py
-- You can change limb darkening coefficients, star2mega_ratio
-- You have to give the file path of npy file where shapes are stored
-- You have to also give the output path to save the light curves
-The above code is dependent on: lightcurve_simulation/data_raw/pll_lc_curve_generator.py
-- In this code you can work with EightBitTransit Parameters like, limb darkening law, velocity of objects,
-observation time, ...
+This folder contains the raw-data creation scripts used before model training.
 
-2. To generate light curves of a set of shapes saved in multiple .npy file
-Use code: lightcurve_simulation/data_raw/batch_pll_create_8bit_lc.pys
-- You can change limb darkening coefficients, star2mega_ratio
-- You have to give the file path of npy file where shapes are stored
-- You have to also give the output path to save the light curves
-The above code is dependent on: lightcurve_simulation/data_raw/batch_pll_lc_curve_generator.py
-- In this code you can work with EightBitTransit Parameters like, limb darkening law, velocity of objects,
-observation time, ...
+## Core Responsibilities
 
-3. To first convert RGB images to single channel 
-Use the code: lightcurve_simulation/data_raw/cnvt_rgb_to_gray.py
+- create arbitrary transiting shapes,
+- simulate transit light curves from those shapes,
+- vary physical parameters such as limb darkening and relative size,
+- save raw outputs as images or CSV files.
 
-4. lightcurve_simulation/data_raw/plot_circle.ipynb
-- to plot circles with different size within 38 x 38 pixel
+## Key Scripts
 
-5.
-mega/lightcurve_simulation/data_raw/frontend_rand_param_batch_lc_gen.py
-Dependent code: mega/lightcurve_simulation/data_raw/backend_rand_param_batch_lc_gen.py
+### Shape generation
 
-This code is used to simulate the transit lightcurve for uniform distribution of parameters of LDCs and star2mega_radius_ratio_stop. This for the training set, where input shapes are divided into batches.
+- `create_a_shape.py`
+  - Defines `ShapeGen`, the Bezier-based shape generator.
+  - Saves filled grayscale PNG silhouettes.
+- `create_shapes.py`
+  - Batch runner for generating many shapes across parameter sweeps.
 
-6. 
-mega/lightcurve_simulation/data_raw/frontend_rand_param_lc_gen.py
-Dependent code: mega/lightcurve_simulation/data_raw/backend_rand_param_lc_gen.py
+### Light-curve simulation for one shape array
 
-This code is used to simulate the transit lightcurve for uniform distribution of parameters of LDCs and star2mega_radius_ratio_stop. This for the validation set and test, where input shapes in single npy file
+- `pll_create_8bit_lc.py`
+  - Entry point for generating light curves from one `.npy` file of shapes.
+  - Lets you choose fixed limb-darkening coefficients and star-to-megastructure ratios.
+- `pll_lc_curve_generator.py`
+  - Backend class that loads shapes, converts them to opacity maps, pads them, and calls `EightBitTransit`.
+
+### Randomized-parameter simulation for train/validation/test sets
+
+- `frontend_rand_param_batch_lc_gen.py`
+  - Frontend for batched training-shape folders.
+  - Randomizes limb-darkening coefficients and star-to-megastructure ratios.
+- `backend_rand_param_batch_lc_gen.py`
+  - Backend worker class for the batched training workflow.
+- `frontend_rand_param_lc_gen.py`
+  - Frontend for one-file validation or test shape sets.
+- `backend_rand_param_lc_gen.py`
+  - Backend for randomized simulation when shapes live in a single `.npy` file.
+
+## Supporting Utilities
+
+- `cnvt_rgb_to_gray.py`: convert saved images to grayscale.
+- `flip_image.py`, `rotate_image.py`: image transformation helpers.
+- `plot_circle.py`, `plot_ellipse.py` and notebooks: shape visualization and sanity checks.
+- `planet_oblate_lc_generator.py`, `pll_planet_oblate_lc_gen_class.py`: specialized planet-like light-curve experiments.
+
+## Notes For New Contributors
+
+- Most scripts require editing file paths before running.
+- Several scripts ask for confirmation interactively.
+- Parallel light-curve generation uses `ProcessPoolExecutor`, which is helpful for large simulation batches but can be heavy on local resources.
+
+See [../../docs/data-generation.md](../../docs/data-generation.md) for the end-to-end explanation.
